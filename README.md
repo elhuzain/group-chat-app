@@ -4,8 +4,8 @@ A real-time messaging app for clubs of friends, with channels, threads, reaction
 
 **Challenge:** [Group chat app on Frontend Mentor](https://www.frontendmentor.io/challenges/group-chat-app)
 
-**Live URL:** [your-deployed-url.com]
-**Guest URL:** [your-deployed-url.com/guest] (frontend-only: the URL "Open Usuals" leads to)
+**Live URL:** [group-chat-app.elhuzain.com](https://group-chat-app.elhuzain.com)
+**Guest URL:** [group-chat-app.elhuzain.com/guest](https://group-chat-app.elhuzain.com/guest) (coming in stage 1)
 **Path:** Full-stack
 
 ![Screenshot of your solution](./screenshot.png)
@@ -42,11 +42,16 @@ These are the product and design choices I made where the spec left room for int
 
 <!-- How did you solve the "braided conversation" problem? What threading approach did you choose and why? -->
 
-**The problem I was solving:**
+**The problem I was solving:** In a busy club channel, several conversations get mixed together, and replies lose track of the message they answer.
 
-**My approach:**
+**My approach:** Slack-style threads.
 
-**Why I chose this approach:**
+- Any channel message can start a thread. The parent message shows how many replies it has and opens the thread.
+- On desktop the thread opens in a side panel next to the channel. On phones it opens full screen, with a back button to the channel.
+- Thread replies stay in the thread. There's no "also send to channel" option for now.
+- Thread activity only notifies people who are @mentioned in a reply. Everyone else sees the parent's reply count go up.
+
+**Why I chose this approach:** It keeps the main channel readable while each side conversation stays together. It also maps directly onto the data: each reply has a `parentId` pointing to the message it branches from.
 
 **What I'd do differently:**
 
@@ -54,11 +59,16 @@ These are the product and design choices I made where the spec left room for int
 
 <!-- How do people switch clubs, find channels and DMs, and see what's unread? How does it work on a phone? -->
 
-**The problem I was solving:**
+**The problem I was solving:** Members belong to several clubs, each with public channels, private channels and DMs. They need to see at a glance where something is happening and get there quickly, on a phone as much as on a laptop.
 
 **My approach:**
 
-**Why I chose this approach:**
+- **Club switcher:** a narrow column of club crests on the left, Discord/Slack style. Each crest shows the club's next meet-up under it. A dot marks clubs with unread messages, and a ring marks the current club.
+- **Channel list:** channels and direct messages in two separate sections, each sorted by recent activity, so busy conversations rise to the top. Private channels show a lock instead of `#`.
+- **Unread vs mentioned:** a channel with new messages shows its name in bold. A mention adds a number badge ("@1"), so "someone needs me" stands out from "something's new".
+- **On a phone:** the club and channel list is the home screen, with the clubs as a row along the top. Tapping a channel opens it full screen, and a back button returns to the list.
+
+**Why I chose this approach:** The club column makes every club one tap away and shows where activity is without opening anything. Sorting by activity keeps a 30-channel club as easy to use as a 5-channel one. On phones, a list you go back to is the pattern people already know from messaging apps.
 
 **What I'd do differently:**
 
@@ -66,11 +76,21 @@ These are the product and design choices I made where the spec left room for int
 
 <!-- How did you give members control over notifications without overwhelming them? -->
 
-**The problem I was solving:**
+**The problem I was solving:** A club produces a lot of messages, and most of them don't need anyone's attention. A few really do, like a mention or a canceled meet-up. Members need control without a settings page as overwhelming as the noise.
 
-**My approach:**
+**My approach:** One per-channel setting, changed from a menu in the channel header:
 
-**Why I chose this approach:**
+| Setting | New messages | @mentions |
+|---------|--------------|-----------|
+| **All messages** (default) | Bold channel name and unread count | "@" badge |
+| **Mentions only** | No bold or count | "@" badge |
+| **Muted** | No bold or count, channel dimmed in the list | No badge |
+
+- What the setting controls is the unread badges in the channel list and the club switcher. There are no browser pop-up notifications for now.
+- Every channel starts on **All messages**, including the club's main channel and channels you create.
+- **A canceled meet-up always reaches you** if you said you're going, even in a muted channel. It shows as a mention badge on that channel.
+
+**Why I chose this approach:** One setting with three options covers what members actually need, and it's changed right where the noise happens. Everything starting on *All messages* means a new member doesn't miss anything until they choose to turn it down. Canceled meet-ups bypass muting because missing one has a real-world cost: showing up to an empty pub.
 
 **What I'd do differently:**
 
