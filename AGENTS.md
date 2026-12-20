@@ -54,6 +54,8 @@ Stack: Next.js 16 (App Router) + Tailwind v4, Supabase (database, auth, Realtime
 - Dev: `npm run dev` (http://localhost:3000)
 - Build: `npm run build`
 - Lint: `npm run lint`
+- Seed the dev database: `npm run db:seed` (Lockside Runners + test1/test2@usuals.test, password `SEED_TEST_PASSWORD` in `.env.local`)
+- Apply migrations: `npx supabase db push --remote`
 - Test: not set up yet
 
 <!-- BEGIN:nextjs-agent-rules -->
